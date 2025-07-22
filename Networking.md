@@ -12,11 +12,11 @@ udhcpc -i eth0
 ```
 After that second command, you should so see something similar to what is shown here.
 ```text
-udhcpc: lease of [x.x.x.x] obtained from [y.y.y.y], lease time [...]
+udhcpc: lease of 10.0.2.15 obtained from 10.0.2.2, lease time 86400
 ```
-These will be needed for the next section.
+Replace `10.0.2.2` with the IP that showed up for you in the same spot.
 ```bash
-route add default gw [y.y.y.y]
+route add default gw 10.0.2.2
 ```
 _**Note:** This section is currently borked due to a missing module. It will be added sometime in the future to be functional._
 
