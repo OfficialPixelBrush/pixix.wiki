@@ -21,6 +21,17 @@ mount /dev/sr0 /mnt iso9660
 
 This gives you access to many more utilities, such as `mkdir`, `ln`, `pitch` and `insmod`, among others.
 
+## Linking (Optional)
+while this is entirely optional, it makes working with the CD a lot easier and prevent heaps of unneeded typing.
+```bash
+/mnt/bin/ls /mnt/bin/ls ls
+```
+From here on out, any tool you need to install or set up can just be linked like this.
+```bash
+ls /mnt/bin/insmod insmod
+```
+You'll definitely want to mount `insmod`.
+
 ## Partitoning the disk
 This goes just like it does on any other system, except we're limited to BIOS-era partitioning.
 Keep this in mind.
