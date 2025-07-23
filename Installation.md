@@ -55,6 +55,7 @@ which lets us access both `ext4` partitions but also `ext2` ones as well.
 /mnt/bin/insmod /mnt/mod/lib/crc16.ko
 /mnt/bin/insmod /mnt/mod/fs/ext4/ext4.ko
 ```
+*If you linked `insmod` earlier you don't need to type the full path to it!*
 
 Create a separate directory for our disk to be mounted to,
 so you don't lose access to the tools on the CD.
