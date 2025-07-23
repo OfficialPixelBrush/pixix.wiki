@@ -24,11 +24,11 @@ This gives you access to many more utilities, such as `mkdir`, `ln`, `pitch` and
 ## Linking (Optional)
 while this is entirely optional, it makes working with the CD a lot easier and prevent heaps of unneeded typing.
 ```bash
-/mnt/bin/ls /mnt/bin/ls ls
+/mnt/bin/ln /mnt/bin/ln ln
 ```
 From here on out, any tool you need to install or set up can just be linked like this.
 ```bash
-ls /mnt/bin/insmod insmod
+ln /mnt/bin/insmod insmod
 ```
 You'll definitely want to mount `insmod`.
 
