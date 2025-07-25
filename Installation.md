@@ -55,7 +55,7 @@ insmod /mnt/mod/fs/jbd2/jbd2.ko
 insmod /mnt/mod/lib/crc16.ko
 insmod /mnt/mod/fs/ext4/ext4.ko
 ```
-*If you linked `insmod` earlier you don't need to type the full path to it!*
+_**Note**: If you linked `insmod` earlier you don't need to type the full path to it!_
 
 Create a separate directory for our disk to be mounted to,
 so you don't lose access to the tools on the CD.
