@@ -50,10 +50,10 @@ Through the CD we can also access `insmod`, which lets us load and initialize th
 which lets us access both `ext4` partitions but also `ext2` ones as well.
 
 ```bash
-/mnt/bin/insmod /mnt/mod/fs/mbcache.ko
-/mnt/bin/insmod /mnt/mod/fs/jbd2/jbd2.ko
-/mnt/bin/insmod /mnt/mod/lib/crc16.ko
-/mnt/bin/insmod /mnt/mod/fs/ext4/ext4.ko
+insmod /mnt/mod/fs/mbcache.ko
+insmod /mnt/mod/fs/jbd2/jbd2.ko
+insmod /mnt/mod/lib/crc16.ko
+insmod /mnt/mod/fs/ext4/ext4.ko
 ```
 *If you linked `insmod` earlier you don't need to type the full path to it!*
 
