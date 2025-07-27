@@ -90,6 +90,5 @@ Copy the needed files to the new disk.
 ```bash
 cp /mnt/limine-bios.sys /fatdisk/limine-bios.sys
 cp /mnt/limine-bios-hdd.bin /fatdisk/limine-bios-hdd.bin
-cp /mnt/limine.conf /fatdisk/limine.conf
 cp /mnt/linux /fatdisk/linux
 ```
