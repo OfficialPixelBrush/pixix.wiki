@@ -66,3 +66,19 @@ mount /dev/sda1 /disk ext4
 *Replace `/dev/sda1` with the partition you just partitioned, if its something different.*
 
 **Congratulations! You've just partitioned and mounted a disk by hand!**
+
+# Installing a bootloader
+_**Note**: I just found out Limine doesn't support ext4, so I'll need to investigate a workaround. As a result, everything past this point is irrelevant for the time being._
+
+For this step, we're making use of a project called [Limine](https://github.com/limine-bootloader/limine).
+
+***
+```bash
+/mnt/limine bios-install /dev/sda
+```
+If you didn't mark a partition as bootable, you may need to pass the `--force-mbr` flag as well.
+
+Copy `limine-bios.sys` to the new disk.
+```bash
+cp /mnt/limine-bios.sys /disk/limine-bios.sys
+```
