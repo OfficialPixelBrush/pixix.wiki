@@ -21,8 +21,10 @@ mount /dev/sr0 /mnt iso9660
 
 This gives you access to many more utilities, such as `mkdir`, `ln`, `pitch` and `insmod`, among others.
 
-## Linking (Optional)
-while this is entirely optional, it makes working with the CD a lot easier and prevent heaps of unneeded typing.
+## Linking
+If you want to link some useful utilities automatically, run `/mnt/install`. This should set up a few basic symlinks.
+
+If you want to do this manually, you can do that as well.
 ```bash
 /mnt/bin/ln /mnt/bin/ln ln
 ```
@@ -30,7 +32,7 @@ From here on out, any tool you need to install or set up can just be linked like
 ```bash
 ln /mnt/bin/insmod insmod
 ```
-You'll definitely want to mount `insmod`.
+You'll definitely want to symlink `insmod`.
 
 ## Partitoning the disk
 This goes just like it does on any other system, except we're limited to BIOS-era partitioning.
@@ -40,36 +42,42 @@ Keep this in mind.
 ```
 *(Replace `/dev/sda` with the disk you want to partition)*
 
-From here you can run `mkfs.ext2` to turn any desired partition into an `ext2` formatted one.
+A good layout starts at sector 2048 to leave space for the bootloader, followed by a 100MB Fat32 (`0xB`/Win95 FAT32) Partition to boot into, followed by the partition for all the files to land in.
+
+Assuming you have a 20GB Disk, your partition layout could be something like this.
 ```bash
-/mnt/mkfs.ext2 /dev/sda1
+/dev/sda1 0.1GB FAT32 (Bootable)
+/dev/sda2 19.9GB EXT4*
+```
+_**Note**: Technically `sda2` is Ext2 here._
+
+To get this layout, simply run the following two commands.
+```bash
+/mnt/mkdosfs /dev/sda1
+/mnt/mkfs.ext2 /dev/sda2
 ```
 
 ## Mounting a partition
-Through the CD we can also access `insmod`, which lets us load and initialize the `ext4` module,
-which lets us access both `ext4` partitions but also `ext2` ones as well.
+Through the CD we can also access `insmod`, which lets us load and initialize any modules we need. In this case, we need the modules to mount FAT32 first and foremost.
 
 ```bash
-insmod /mnt/mod/fs/mbcache.ko
-insmod /mnt/mod/fs/jbd2/jbd2.ko
-insmod /mnt/mod/lib/crc16.ko
-insmod /mnt/mod/fs/ext4/ext4.ko
+insmod /mnt/mod/fs/nls/nls_base.ko
+insmod /mnt/mod/fs/nls/nls_cp437.ko
+insmod /mnt/mod/fs/nls/nls_iso8859-1.ko
+insmod /mnt/mod/fs/fat/fat.ko
+insmod /mnt/mod/fs/fat/vfat.ko
 ```
 _**Note**: If you linked `insmod` earlier you don't need to type the full path to it!_
 
 Create a separate directory for our disk to be mounted to,
 so you don't lose access to the tools on the CD.
 ```bash
-mkdir /disk
-mount /dev/sda1 /disk ext4
+mkdir fatdisk
+mount /dev/sda1 fatdisk vfat
 ```
-*Replace `/dev/sda1` with the partition you just partitioned, if its something different.*
-
 **Congratulations! You've just partitioned and mounted a disk by hand!**
 
 # Installing a bootloader
-_**Note**: I just found out Limine doesn't support ext4, so I'll need to investigate a workaround. As a result, everything past this point is irrelevant for the time being._
-
 For this step, we're making use of a project called [Limine](https://github.com/limine-bootloader/limine).
 
 ***
@@ -78,7 +86,10 @@ For this step, we're making use of a project called [Limine](https://github.com/
 ```
 If you didn't mark a partition as bootable, you may need to pass the `--force-mbr` flag as well.
 
-Copy `limine-bios.sys` to the new disk.
+Copy the needed files to the new disk.
 ```bash
-cp /mnt/limine-bios.sys /disk/limine-bios.sys
+cp /mnt/limine-bios.sys /fatdisk/limine-bios.sys
+cp /mnt/limine-bios-hdd.bin /fatdisk/limine-bios-hdd.bin
+cp /mnt/limine.conf /fatdisk/limine.conf
+cp /mnt/linux /fatdisk/linux
 ```
