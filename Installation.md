@@ -73,9 +73,10 @@ cp /mnt/grubmod/linux.mod /disk/boot/grub/i386-pc/linux.mod
 
 ***
 ```bash
-/mnt/grub-install \
-  --target=i386-pc \
-  --boot-directory=/disk/boot \
-  --directory=/disk/boot/grub/i386-pc \
+/mnt/grub-install
+  --target=i386-pc
+  --boot-directory=/disk/boot
+  --directory=/disk/boot/grub/i386-pc
   /dev/sda
 ```
+**Do not add the new-lines, they're only there for readability**
