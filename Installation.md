@@ -58,37 +58,33 @@ To get this layout, simply run the following two commands.
 ```
 
 ## Mounting a partition
-Through the CD we can also access `insmod`, which lets us load and initialize any modules we need. In this case, we need the modules to mount FAT32 first and foremost.
+Through the CD we can also access `insmod`, which lets us load and initialize any modules we need. In this case, we need the modules to mount Ext4 partitions.
 
 ```bash
-insmod /mnt/mod/fs/nls/nls_base.ko
-insmod /mnt/mod/fs/nls/nls_cp437.ko
-insmod /mnt/mod/fs/nls/nls_iso8859-1.ko
-insmod /mnt/mod/fs/fat/fat.ko
-insmod /mnt/mod/fs/fat/vfat.ko
+insmod /mnt/mod/fs/mbcache.ko
+insmod /mnt/mod/fs/jbd2/jbd2.ko
+insmod /mnt/mod/lib/crc16.ko
+insmod /mnt/mod/fs/ext4/ext4.ko
 ```
 _**Note**: If you linked `insmod` earlier you don't need to type the full path to it!_
 
 Create a separate directory for our disk to be mounted to,
 so you don't lose access to the tools on the CD.
 ```bash
-mkdir fatdisk
-mount /dev/sda1 fatdisk vfat
+mkdir disk
+mount /dev/sda1 disk ext4
 ```
 **Congratulations! You've just partitioned and mounted a disk by hand!**
 
 # Installing a bootloader
-For this step, we're making use of a project called [Limine](https://github.com/limine-bootloader/limine).
-
-***
-```bash
-/mnt/limine bios-install /dev/sda
-```
-If you didn't mark a partition as bootable, you may need to pass the `--force-mbr` flag as well.
+For this step, we're making use of grub.
 
 Copy the needed files to the new disk.
 ```bash
-cp /mnt/limine-bios.sys /fatdisk/limine-bios.sys
-cp /mnt/limine-bios-hdd.bin /fatdisk/limine-bios-hdd.bin
-cp /mnt/linux /fatdisk/linux
+cp /mnt/grubmod/linux.mod /disk/boot/grub/i386-pc/linux.mod
+```
+
+***
+```bash
+/mnt/grub-install --target=i386-pc --directory=/disk/boot/grub/i386-pc /dev/sda
 ```
