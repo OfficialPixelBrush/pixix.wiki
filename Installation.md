@@ -32,7 +32,6 @@ From here on out, any tool you need to install or set up can just be linked like
 ```bash
 ln /mnt/bin/insmod insmod
 ```
-You'll definitely want to symlink `insmod`.
 
 ## Partitoning the disk
 This goes just like it does on any other system, except we're limited to BIOS-era partitioning.
@@ -50,7 +49,7 @@ To get this layout, simply run the following two commands.
 ```
 
 ## Mounting a partition
-Through the CD we can also access `insmod`, which lets us load and initialize any modules we need. In this case, we need the modules to mount Ext4 partitions.
+Through the CD we can also access `install`, which lets us automate a few parts of this. Here we use it to run `insmod` automatically a few times to mount all the modules `ext4` requires.
 
 ```bash
 /mnt/install ext4 /mnt/mod
