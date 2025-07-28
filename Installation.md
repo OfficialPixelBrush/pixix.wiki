@@ -22,7 +22,7 @@ mount /dev/sr0 /mnt iso9660
 This gives you access to many more utilities, such as `mkdir`, `ln`, `pitch` and `insmod`, among others.
 
 ## Linking
-If you want to link some useful utilities automatically, run `/mnt/install`. This should set up a few basic symlinks.
+If you want to link some useful utilities automatically, run `/mnt/install ln`. This should set up a few basic symlinks.
 
 If you want to do this manually, you can do that as well.
 ```bash
@@ -42,19 +42,11 @@ Keep this in mind.
 ```
 *(Replace `/dev/sda` with the disk you want to partition)*
 
-A good layout starts at sector 2048 to leave space for the bootloader, followed by a 100MB Fat32 (`0xB`/Win95 FAT32) Partition to boot into, followed by the partition for all the files to land in.
-
-Assuming you have a 20GB Disk, your partition layout could be something like this.
-```bash
-/dev/sda1 0.1GB FAT32 (Bootable)
-/dev/sda2 19.9GB EXT4*
-```
-_**Note**: Technically `sda2` is Ext2 here._
+A good layout starts at sector 2048 to leave space for the bootloader, followed by the partition for all the files to land in, this one usually being in the `ext4` format.
 
 To get this layout, simply run the following two commands.
 ```bash
-/mnt/mkdosfs /dev/sda1
-/mnt/mkfs.ext2 /dev/sda2
+/mnt/mkfs.ext2 /dev/sda1
 ```
 
 ## Mounting a partition
