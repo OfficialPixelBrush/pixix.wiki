@@ -22,7 +22,7 @@ mount /dev/sr0 /mnt iso9660
 This gives you access to many more utilities, such as `mkdir`, `ln`, `pitch` and `insmod`, among others.
 
 ## Linking
-If you want to link some useful utilities automatically, run `/mnt/install ln`. This should set up a few basic symlinks.
+If you want to link some useful utilities automatically, run `/mnt/install link`. This should set up a few basic symlinks.
 
 If you want to do this manually, you can do that as well.
 ```bash
