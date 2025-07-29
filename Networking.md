@@ -24,6 +24,6 @@ You should be online now!
 
 You can test this with using `ping`.
 ```bash
-ping 01010101
+ping 1.1.1.1
 ```
-_**Note:** The ping utility I've written takes the IP in hex._
+_**Note:** The ping utility defaults on looking for data to receive on Port 80._
