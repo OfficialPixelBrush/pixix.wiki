@@ -63,7 +63,7 @@ mount /dev/sda1 disk ext4
 ```
 **Congratulations! You've just partitioned and mounted a disk by hand!**
 
-# Installing a bootloader (WIP)
+## Installing a bootloader (WIP)
 For this step, we're making use of grub.
 
 Copy the needed files to the new disk.
