@@ -26,4 +26,4 @@ You can test this with using `ping`.
 ```bash
 ping 1.1.1.1
 ```
-_**Note:** The ping utility defaults on looking for data to receive on Port 80._
+_**Note:** The ping utility defaults to looking for data on Port 80._
