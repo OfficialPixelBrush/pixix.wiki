@@ -8,7 +8,7 @@ It'll connect to the passed IP automatically and set your User info too.
 # Using
 `irc` is barebones, so you can use raw IRC Commands such as `JOIN` or `PRIVMSG` directly, but there are a few shortcuts to simplify basic communication.
 
-- `.j <channel` will connect you to the passed name. Crucially, it'll save which channel you tried to join
+- `.j <channel>` will connect you to the passed name. Crucially, it'll save which channel you tried to join
 - `.c` will tell you which channel you last tried to join
-- `.m` will send a message to the channel you last tried to join
+- `.m <message>` will send a message to the channel you last tried to join
 - `.q` to close the connection and quit `irc`
