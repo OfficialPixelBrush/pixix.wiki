@@ -1,7 +1,10 @@
 # TCC
 By default, Pixix comes with `tcc` on the software disk, alongside a musl-based libc.
 
-The mandelbrot example program can be compiled via
+To make this easier, you'll need to link `tcc`, `vim` and the libraries from the disk to the relevant places. This can be automated.
+`/mnt/install code`
+
+The mandelbrot example program can then be compiled.
 ```bash
-/mnt/bin/tcc -m32 -v -nostdlib -I/mnt/include /mnt/src/mandel.c /mnt/lib/crt1.o /mnt/lib/crti.o /mnt/lib/crtn.o /mnt/lib/libc.a /mnt/lib/libgcc_s.so -o /mnt/bin/mandel
+tcc -static /mnt/src/mandel.c -o mandel
 ```
